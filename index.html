@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Bunga Anjani · aesthetic dreamspace</title>
+  <!-- Fonts & Icons premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      line-height: 1.6;
+      overflow: hidden;
+      position: relative;
+      background: #1a0f0a;
+    }
+
+    /* VIDEO BACKGROUND SEAMLESS */
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .video-background video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+      filter: brightness(0.7) saturate(1.2) blur(0.5px);
+    }
+
+    /* Overlay gradient estetik */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 40%, rgba(255, 200, 180, 0.15) 0%, rgba(26, 15, 10, 0.85) 90%);
+      backdrop-filter: blur(2px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* MUSIC NOTE DECORATION */
+    .music-note-float {
+      position: fixed;
+      top: 20%;
+      right: 5%;
+      font-size: 4rem;
+      color: rgba(255, 220, 200, 0.3);
+      animation: musicFloat 6s infinite ease-in-out;
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    .music-note-float:nth-child(2) {
+      top: 70%;
+      left: 3%;
+      font-size: 5rem;
+      animation-delay: 2s;
+      color: rgba(255, 190, 160, 0.2);
+    }
+    
+    @keyframes musicFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(5deg); }
+    }
+
+    /* AUDIO ELEMENT TERSEMBUNYI TAPI AUTOPLAY (dengan fallback) */
+    #bgMusic {
+      position: fixed;
+      bottom: -10px;
+      right: -10px;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+      z-index: -5;
+    }
+
+    /* LAYOUT SIDEBAR LEBIH ESTETIK */
+    .layout-sidebar {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* SIDEBAR KIRI - GLASSMORPHISM ELEGAN */
+    .sidebar {
+      width: 290px;
+      background: rgba(20, 12, 8, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(255, 215, 195, 0.25);
+      box-shadow: 10px 0 40px -15px rgba(0, 0, 0, 0.7);
+      padding: 2.5rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      height: 100vh;
+      overflow-y: auto;
+      color: #fff;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .sidebar::after {
+      content: '';
+      position: absolute;
+      top: 10%;
+      right: 0;
+      width: 2px;
+      height: 80%;
+      background: linear-gradient(to bottom, transparent, rgba(255, 200, 180, 0.5), transparent);
+    }
+
+    .sidebar-logo {
+      margin-bottom: 2.5rem;
+      text-align: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 220, 200, 0.3);
+      position: relative;
+    }
+
+    .sidebar-logo .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff5f0, #ffd9cc, #ffb6a0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px rgba(255, 200, 180, 0.3);
+    }
+    
+    .sidebar-logo .logo span {
+      font-size: 0.9rem;
+      font-weight: 300;
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 4px;
+      color: rgba(255, 230, 220, 0.8);
+      -webkit-text-fill-color: rgba(255, 230, 220, 0.8);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .sidebar-nav a {
+      text-decoration: none;
+      font-weight: 400;
+      color: rgba(255, 245, 240, 0.8);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+      font-size: 1.1rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      pointer-events: none;
+      opacity: 0.5;
+      background: transparent;
+      letter-spacing: 0.3px;
+    }
+
+    .sidebar-nav a.sidebar-active {
+      pointer-events: auto;
+      opacity: 1;
+      background: rgba(255, 240, 230, 0.1);
+      border: 1px solid rgba(255, 200, 180, 0.3);
+      backdrop-filter: blur(5px);
+    }
+
+    .sidebar-nav a i {
+      width: 28px;
+      font-size: 1.2rem;
+      color: #ffc7b0;
+      transition: 0.2s;
+    }
+
+    .sidebar-nav a:hover {
+      background: rgba(255, 220, 200, 0.2);
+      border-color: rgba(255, 180, 150, 0.6);
+      transform: translateX(10px);
+      color: white;
+    }
+
+    .sidebar-nav a.active {
+      background: rgba(255, 210, 190, 0.15);
+      border-color: rgba(255, 160, 130, 0.7);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      color: white;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 220, 200, 0.2);
+      text-align: center;
+    }
+
+    .sidebar-footer .social-mini {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar-footer .social-mini a {
+      color: rgba(255, 230, 220, 0.8);
+      transition: 0.3s;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .sidebar-footer .social-mini a.footer-active {
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .sidebar-footer .social-mini a:hover {
+      transform: translateY(-5px);
+      color: #ffd0c0;
+      text-shadow: 0 0 15px #ffb6a0;
+    }
+
+    .sidebar-footer p {
+      font-size: 0.8rem;
+      color: rgba(255, 230, 220, 0.7);
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    /* MAIN CONTENT - SCROLL CANTIK */
+    .main-content {
+      flex: 1;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 2.5rem 3.5rem;
+      max-width: calc(100% - 290px);
+      scroll-behavior: smooth;
+      color: white;
+      position: relative;
+    }
+
+    /* Custom scrollbar */
+    .main-content::-webkit-scrollbar {
+      width: 6px;
+    }
+    .main-content::-webkit-scrollbar-track {
+      background: rgba(20, 12, 8, 0.3);
+    }
+    .main-content::-webkit-scrollbar-thumb {
+      background: rgba(255, 200, 180, 0.5);
+      border-radius: 10px;
+    }
+
+    .page-section {
+      min-height: calc(100vh - 5rem);
+      display: none;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 0.5rem 0 2rem 0;
+      animation: slideIn 0.5s ease forwards;
+      transform-origin: left;
+    }
+    
+    .page-section.active-page {
+      display: flex;
+    }
+    
+    /* Efek slide yang lebih dinamis */
+    @keyframes slideIn {
+      0% { 
+        opacity: 0.3;
+        transform: translateX(30px) scale(0.98);
+      }
+      100% { 
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+    
+    /* Efek untuk halaman keluar (akan terlihat saat berganti) */
+    .page-section.exit-left {
+      animation: slideOutLeft 0.3s ease forwards;
+    }
+    
+    @keyframes slideOutLeft {
+      0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-30px) scale(0.98);
+      }
+    }
+    
+    .page-section.exit-right {
+      animation: slideOutRight 0.3s ease forwards;
+    }
+    
+    @keyframes slideOutRight {
+      0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(30px) scale(0.98);
+      }
+    }
+    
+    /* Page navigation estetik */
+    .page-navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed rgba(255, 200, 180, 0.4);
+    }
+    
+    .nav-button {
+      background: rgba(30, 18, 13, 0.5);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(255, 200, 180, 0.3);
+      transition: all 0.3s;
+      cursor: pointer;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+    
+    .nav-button:hover {
+      background: rgba(255, 210, 190, 0.2);
+      color: white;
+      transform: translateY(-3px);
+      border-color: rgba(255, 180, 150, 0.8);
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.5);
+    }
+    
+    /* LOGIN PAGE - AESTHETIC SOFT */
+    .login-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      text-align: center;
+    }
+
+    .login-card-large {
+      background: rgba(20, 12, 8, 0.5);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 60px 60px 60px 60px;
+      padding: 3.5rem 3rem;
+      border: 1px solid rgba(255, 215, 195, 0.4);
+      box-shadow: 0 40px 70px -20px black, 0 0 0 1px rgba(255, 210, 190, 0.2) inset;
+      max-width: 600px;
+      width: 90%;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-card-large::before {
+      content: "♫ ♪ ♫";
+      font-size: 10rem;
+      color: rgba(255, 220, 200, 0.08);
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      transform: rotate(-10deg);
+      font-family: serif;
+      white-space: nowrap;
+    }
+
+    .login-icon {
+      font-size: 5rem;
+      color: rgba(255, 230, 220, 0.9);
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+      animation: gentleFloat 5s infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.02); }
+    }
+
+    .login-card-large h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      background: linear-gradient(145deg, #fff, #ffdfd0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .login-subtitle {
+      font-size: 1.2rem;
+      color: rgba(255, 240, 230, 0.8);
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      background: rgba(255, 220, 200, 0.1);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      display: inline-block;
+      border: 1px solid rgba(255, 210, 190, 0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    .login-input-group {
+      width: 100%;
+      margin: 2rem 0 2rem;
+      position: relative;
+    }
+
+    .login-input-wrapper {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 210, 190, 0.4);
+      border-radius: 60px;
+      padding: 0.3rem 1.8rem;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .login-input-wrapper:focus-within {
+      transform: scale(1.02);
+      border-color: rgba(255, 180, 150, 0.8);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .login-input-wrapper i {
+      font-size: 2rem;
+      color: #ffc7b0;
+      margin-right: 12px;
+    }
+
+    .login-input-wrapper input {
+      width: 100%;
+      border: none;
+      padding: 1.2rem 0;
+      font-size: 1.3rem;
+      background: transparent;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      color: white;
+    }
+
+    .login-input-wrapper input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    .login-button {
+      background: rgba(255, 220, 200, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 210, 190, 0.6);
+      border-radius: 60px;
+      padding: 1.2rem 2.5rem;
+      width: 100%;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 1.5rem 0 0.8rem;
+      box-shadow: 0 8px 0 rgba(60, 35, 25, 0.3);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .login-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 13px 0 rgba(60, 35, 25, 0.3);
+      background: rgba(255, 200, 180, 0.3);
+      border-color: rgba(255, 190, 160, 0.9);
+    }
+
+    .login-footer-text {
+      font-size: 1rem;
+      color: rgba(255, 230, 220, 0.7);
+      margin-top: 2rem;
+      font-style: italic;
+    }
+
+    /* WELCOME BANNER - DREAMY (TANPA MENU) */
+    .welcome-banner {
+      background: rgba(20, 12, 8, 0.45);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 220, 200, 0.25);
+      border-radius: 50px;
+      padding: 2.2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -15px black;
+    }
+    .welcome-banner::before {
+      content: "♪ ♫ ♪";
+      font-size: 8rem;
+      color: rgba(255, 240, 230, 0.03);
+      position: absolute;
+      bottom: -20px;
+      left: 20px;
+      transform: rotate(5deg);
+      white-space: nowrap;
+    }
+    .welcome-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: white;
+      margin-bottom: 1.2rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .welcome-message {
+      font-size: 1.6rem;
+      font-weight: 300;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 1.5rem 2rem;
+      border-radius: 40px;
+      border: 1px dashed rgba(255, 210, 190, 0.4);
+      margin-bottom: 1.8rem;
+      line-height: 1.5;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      padding: 1rem 0 2rem;
+    }
+    .hero-left {
+      flex: 1 1 350px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-left h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      line-height: 1.1;
+      background: linear-gradient(145deg, #fff, #ffded0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    
+    /* BINGKAI FOTO PROFILE - ELEGAN */
+    .video-bingkai {
+      width: 260px;
+      height: 260px;
+      margin: 15px auto 25px;
+      border-radius: 50%;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(255, 220, 200, 0.5), rgba(200, 150, 130, 0.3));
+      box-shadow: 0 25px 40px -10px black, 0 0 0 3px rgba(255, 230, 220, 0.3);
+      transition: 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .video-bingkai::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.2);
+      z-index: -1;
+    }
+    .video-bingkai:hover {
+      transform: scale(1.03);
+      box-shadow: 0 30px 50px -8px black, 0 0 0 5px rgba(255, 200, 180, 0.6);
+    }
+    .video-bingkai img, .video-bingkai video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      border: 2px solid rgba(255, 240, 230, 0.7);
+    }
+
+    .multitalent-badge {
+      background: rgba(30, 18, 12, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 0.7rem 2rem;
+      border-radius: 50px;
+      display: inline-block;
+      font-size: 1.3rem;
+      font-weight: 300;
+      border: 1px solid rgba(255, 210, 190, 0.4);
+      box-shadow: 0 8px 0 rgba(40, 25, 18, 0.3);
+      margin: 1rem 0;
+      letter-spacing: 1px;
+    }
+    .hero-right {
+      flex: 0 0 200px;
+      text-align: center;
+      font-size: 6rem;
+      color: rgba(255, 220, 200, 0.4);
+      filter: drop-shadow(0 20px 20px black);
+      animation: softDrift 7s infinite;
+    }
+    @keyframes softDrift {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(3deg); }
+    }
+
+    /* FRAME UNTUK GALERI FOTO/VIDEO - LEBIH ESTETIK */
+    .activity-gallery, .prestasi-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0;
+    }
+    
+    .photo-frame {
+      border: 3px solid rgba(255, 220, 200, 0.5);
+      border-radius: 30px 8px 30px 8px;
+      padding: 8px;
+      background: rgba(20, 12, 8, 0.5);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 15px 25px -10px black, 0 0 0 2px rgba(255, 230, 220, 0.2) inset;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-frame:hover {
+      transform: scale(1.03) rotate(0.8deg);
+      border-color: #ffc7b0;
+      box-shadow: 0 20px 30px -5px black, 0 0 0 4px rgba(255, 210, 190, 0.4) inset;
+    }
+    .photo-frame img, .photo-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px 4px 24px 4px;
+      display: block;
+    }
+
+    /* SEMUA KONTEN CARD */
+    .about-card, .activity-section, .prestasi-section, .hobby-card, .store-grid, .payment-row-modern, .contact-premium, .footer-modern {
+      background: rgba(20, 12, 8, 0.5);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 220, 200, 0.2);
+      color: white;
+    }
+    .about-card { border-radius: 50px; padding: 2.5rem; }
+    .activity-section, .prestasi-section { border-radius: 60px; padding: 2.5rem 2rem; }
+    .hobby-card { border-radius: 50px; padding: 2.5rem; }
+    .store-item { background: rgba(20, 12, 8, 0.6); border: 1px solid rgba(255, 200, 180, 0.2); border-radius: 40px; padding: 1.8rem; }
+    .payment-row-modern { border-radius: 60px; padding: 1.5rem; display: flex; justify-content: center; gap: 2rem; }
+    .contact-premium { border-radius: 60px; padding: 2.5rem; }
+    .footer-modern { background: rgba(20, 12, 8, 0.6); border-radius: 40px 40px 0 0; padding: 2rem; }
+
+    /* Tombol kontrol suara - hanya sebagai indikator */
+    .sound-indicator {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: rgba(255, 230, 220, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 200, 180, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.6rem;
+      transition: 0.3s;
+    }
+    .sound-indicator:hover {
+      background: rgba(255, 200, 180, 0.3);
+      transform: scale(1.1);
+    }
+
+    /* Media Query untuk Tablet dan HP (lebar di bawah 900px) */
+    @media (max-width: 900px) {
+      .layout-sidebar { 
+        flex-direction: column; 
+      }
+      .sidebar { 
+        width: 100%; 
+        height: auto; 
+        max-height: 30vh;
+        padding: 1.5rem 1rem;
+      }
+      .main-content { 
+        max-width: 100%; 
+        padding: 1.5rem; 
+      }
+      .hero-left h1 {
+        font-size: 2.8rem;
+      }
+      .hero-right {
+        flex: 1 1 100%;
+        font-size: 4rem;
+      }
+    }
+
+    /* Media Query untuk HP kecil (lebar di bawah 600px) */
+    @media (max-width: 600px) {
+      .sidebar {
+        padding: 1rem;
+      }
+      .sidebar-logo .logo {
+        font-size: 1.8rem;
+      }
+      .sidebar-logo .logo span {
+        font-size: 0.7rem;
+      }
+      .sidebar-nav a {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+        gap: 8px;
+      }
+      .sidebar-nav a i {
+        font-size: 1rem;
+        width: 20px;
+      }
+      .main-content {
+        padding: 1rem;
+      }
+      .login-card-large {
+        padding: 2rem 1.5rem;
+        border-radius: 40px;
+      }
+      .login-card-large h1 {
+        font-size: 2.2rem;
+      }
+      .login-subtitle {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+      }
+      .login-input-wrapper {
+        padding: 0.2rem 1rem;
+      }
+      .login-input-wrapper i {
+        font-size: 1.5rem;
+      }
+      .login-input-wrapper input {
+        font-size: 1rem;
+        padding: 0.8rem 0;
+      }
+      .login-button {
+        font-size: 1.2rem;
+        padding: 1rem 1.5rem;
+      }
+      .welcome-banner {
+        padding: 1.5rem;
+      }
+      .welcome-title {
+        font-size: 1.4rem;
+      }
+      .welcome-message {
+        font-size: 1.1rem;
+        padding: 1rem;
+      }
+      .hero-left h1 {
+        font-size: 2.2rem;
+      }
+      .video-bingkai {
+        width: 200px;
+        height: 200px;
+      }
+      .multitalent-badge {
+        font-size: 1rem;
+        padding: 0.5rem 1.2rem;
+      }
+      .hero-right {
+        font-size: 3rem;
+      }
+      .page-navigation {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+      }
+      .nav-button {
+        width: 100%;
+        justify-content: center;
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+      }
+      .activity-gallery, .prestasi-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 1rem;
+      }
+      .about-card, .activity-section, .prestasi-section, .hobby-card, .contact-premium {
+        padding: 1.5rem;
+      }
+      .store-item {
+        padding: 1rem;
+      }
+      .payment-row-modern {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- VIDEO BACKGROUND DENGAN MUSIK OTOMATIS (AUTOPLAY) -->
+  <div class="video-background">
+    <video id="bgVideo" autoplay loop muted playsinline>
+      <!-- Ganti dengan file video background Anda -->
+      <source src="shei.mp4" type="video/mp4">
+      <source src="video.webm" type="video/webm">
+    </video>
+  </div>
+  
+  <!-- AUDIO TERSEMBUNYI - MUSIK DARI WALLPAPER (AUTOPLAY) -->
+  <audio id="bgMusic" autoplay loop playsinline>
+    <source src="lagu_bunga.mp3" type="audio/mpeg">
+    <source src="lagu_bunga.ogg" type="audio/ogg">
+    <!-- Fallback pesan -->
+    Your browser does not support the audio element.
+  </audio>
+  
+  <div class="overlay"></div>
+  
+  <!-- DECORATIVE MUSIC NOTES -->
+  <div class="music-note-float"><i class="fas fa-music"></i></div>
+  <div class="music-note-float"><i class="fas fa-headphones-alt"></i></div>
+
+  <!-- INDIKATOR SOUND (HANYA UNTUK MUTE/UNMUTE VIDEO) -->
+  <div class="sound-indicator" id="soundControl" onclick="toggleVideoMute()">
+    <i class="fas fa-volume-up" id="soundIcon"></i>
+  </div>
+
+  <!-- LAYOUT SIDEBAR -->
+  <div class="layout-sidebar">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo">BUNGA ANJANI <span>personal space</span></div>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <a onclick="showPage('beranda')" class="active" id="menuBeranda"><i class="fas fa-home"></i> Beranda</a>
+        <a onclick="showPage('about')" id="menuAbout"><i class="fas fa-user"></i> About</a>
+        <a onclick="showPage('activity')" id="menuActivity"><i class="fas fa-users"></i> Activity</a>
+        <a onclick="showPage('prestasi')" id="menuPrestasi"><i class="fas fa-trophy"></i> Prestasi</a>
+        <a onclick="showPage('hobi')" id="menuHobi"><i class="fas fa-heart"></i> Hobi</a>
+        <a onclick="showPage('store')" id="menuStore"><i class="fas fa-store"></i> Toko pribadi</a>
+        <a onclick="showPage('kontak')" id="menuKontak"><i class="fas fa-phone"></i> Kontak</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="social-mini" id="socialMini">
+          <a href="https://wa.me/6283894944315" target="_blank" id="waLink"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://instagram.com/Sheila_oneseven" target="_blank" id="igLink"><i class="fab fa-instagram"></i></a>
+          <a href="mailto:bungaanjani260@gmail.com" id="emailLink"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p>✨ terus berkarya ✨</p>
+      </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+      <!-- HALAMAN LOGIN -->
+      <section id="halamanLogin" class="page-section active-page">
+        <div class="login-page">
+          <div class="login-card-large">
+            <div class="login-icon"><i class="fas fa-feather-alt"></i></div>
+            <h1>Bunga Anjani</h1>
+            <div class="login-subtitle"><i class="fas fa-music"></i> personal space <i class="fas fa-music"></i></div>
+            <div class="login-input-group">
+              <div class="login-input-wrapper"><i class="fas fa-pen-fancy"></i><input type="text" id="namaAwal" placeholder="tulis namamu disini..." autofocus></div>
+            </div>
+            <div class="login-button" id="masukButton"><i class="fas fa-door-open"></i> masuk ke ruang bunga</div>
+            <div class="login-footer-text">♪ dengarkan musik dari wallpaper-nya ♪</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BERANDA (HANYA KALIMAT SAMBUTAN, TANPA MENU) -->
+      <section id="beranda" class="page-section">
+        <div class="welcome-banner">
+          <div class="welcome-title"><i class="fas fa-star"></i> Selamat Datang di Ruang Pribadi Bunga <i class="fas fa-star"></i></div>
+          <div class="welcome-message" id="welcomeMessageAfterLogin"><i class="fas fa-heart"></i> Halo! Selamat menjelajahi ruang pribadi Bunga ✨</div>
+        </div>
+        <div class="hero">
+          <div class="hero-left">
+            <h1>Bunga Anjani<br>Purnama Sari</h1>
+            <div class="video-bingkai">
+              <img src="aja.png.jpeg" alt="Profile Picture">
+            </div>
+            <div class="multitalent-badge"><i class="fas fa-bolt"></i> multitalenta <i class="fas fa-bolt"></i></div>
+            <p><i class="fas fa-check-circle"></i> siswi, pebisnis, kreatif</p>
+          </div>
+          <div class="hero-right"><i class="fas fa-crown"></i></div>
+        </div>
+        <div class="page-navigation"><span></span><a onclick="showPage('about')" class="nav-button">Selanjutnya <i class="fas fa-arrow-right"></i></a></div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="page-section">
+        <div class="about-card">
+          <h2 style="font-family:'Playfair Display';font-size:2.2rem;margin-bottom:1.5rem;"><i class="fas fa-star" style="color:#ffc7b0;"></i> About Me</h2>
+          <p style="font-size:1.2rem;">Halo! saya <strong>Bunga Anjani Purnama Sari</strong>, siswi SMA Negeri 1 Kalianda. Saya adalah pribadi yang aktif, suka belajar hal baru, dan tidak takut bermimpi besar. Selain sekolah, saya senang mengembangkan diri lewat organisasi, lomba, dan juga bisnis kecil-kecilan. Saya percaya setiap orang punya potensi untuk bersinar — termasuk saya.</p>
+          <p style="font-size:1.3rem;margin-top:2rem;font-style:italic;"><i class="fas fa-heart" style="color:#ffb6a0;"></i> “Jadikan hari ini lebih baik dari kemarin”</p>
+        </div>
+        <div class="page-navigation"><a onclick="showPage('beranda')" class="nav-button"><i class="fas fa-arrow-left"></i> Sebelumnya</a><a onclick="showPage('activity')" class="nav-button">Selanjutnya <i class="fas fa-arrow-right"></i></a></div>
+      </section>
+
+      <!-- ACTIVITY (dengan bingkai) -->
+      <section id="activity" class="page-section">
+        <div class="activity-section">
+          <h2 style="font-family:'Playfair Display';font-size:2.2rem;"><i class="fas fa-users" style="color:#ffc7b0;"></i> Activity & Organisasi</h2>
+          <div class="activity-description" style="background:rgba(255,240,230,0.05);border-radius:40px;padding:1.8rem;margin:1.5rem 0;">
+            <p>Saya juga aktif di berbagai organisasi, baik dalam sekolah maupun luar sekolah. Saya sangat bangga dan saya sangat-sangat berterima kasih kepada diri saya atas keinginan untuk lebih produktif lagi. Saya dulu adalah seorang siswa yang pemalu dan tidak aktif! Jarang ada yang mengenal saya. Namun, ketika masuk SMA, saya mulai berkembang dan lebih meningkatkan relasi saya! Karena saya percaya, kehidupan yang baik berawal dari kehidupan yang suram.</p>
+          </div>
+          <div class="activity-gallery">
+            <div class="photo-frame"><img src="activity.jpeg" alt="aktivitas 1"></div>
+            <div class="photo-frame"><img src="activity6.jpeg" alt="aktivitas 2"></div>
+            <div class="photo-frame"><img src="activity (2).jpeg" alt="aktivitas 3"></div>
+            <div class="photo-frame"><img src="temen 3.jpeg" alt="aktivitas 4"></div>
+            <div class="photo-frame"><video autoplay muted loop playsinline><source src="saya coba.mp4" type="video/mp4"></video></div>
+            <div class="photo-frame"><img src="adaaa.jpeg" alt="aktivitas 5"></div>
+            <div class="photo-frame"><img src="sekolah.jpeg" alt="aktivitas 6"></div>
+            <div class="photo-frame"><img src="bebagi takjil.jpeg" alt="berbagi"></div>
+          </div>
+          <p style="text-align:center;color:#ffd9cc;"><i class="fas fa-camera-retro"></i> momen berharga bersama teman</p>
+        </div>
+        <div class="page-navigation"><a onclick="showPage('about')" class="nav-button"><i class="fas fa-arrow-left"></i> Sebelumnya</a><a onclick="showPage('prestasi')" class="nav-button">Selanjutnya <i class="fas fa-arrow-right"></i></a></div>
+      </section>
+
+      <!-- PRESTASI -->
+      <section id="prestasi" class="page-section">
+        <div class="prestasi-section">
+          <h2 style="font-family:'Playfair Display';font-size:2.2rem;"><i class="fas fa-trophy" style="color:#ffc7b0;"></i> Beberapa Sertifikat</h2>
+          <div class="prestasi-description" style="background:rgba(255,240,230,0.05);border-radius:40px;padding:1.5rem;margin:1.5rem 0;"><p>Beberapa sertifikat prestasi saya yang saya dapatkan, walaupun tidak semua saya masukkan.</p></div>
+          <div class="prestasi-gallery">
+            <div class="photo-frame"><img src="prstasi 2.jpeg" alt="prestasi 1"></div>
+            <div class="photo-frame"><img src="prestasi 3.jpeg" alt="prestasi 2"></div>
+            <div class="photo-frame"><img src="prestasi 8.jpeg" alt="prestasi 3"></div>
+            <div class="photo-frame"><img src="prstasi 7.jpeg" alt="prestasi 4"></div>
+            <div class="photo-frame"><img src="prestasi 9.jpeg" alt="prestasi 5"></div>
+            <div class="photo-frame"><img src="prestasi 1.jpeg" alt="prestasi 6"></div>
+            <div class="photo-frame"><img src="prs.jpeg" alt="prestasi 7"></div>
+            <div class="photo-frame"><img src="prestasi 5.jpeg" alt="prestasi 8"></div>
+          </div>
+        </div>
+        <div class="page-navigation"><a onclick="showPage('activity')" class="nav-button"><i class="fas fa-arrow-left"></i> Sebelumnya</a><a onclick="showPage('hobi')" class="nav-button">Selanjutnya <i class="fas fa-arrow-right"></i></a></div>
+      </section>
+
+      <!-- HOBI -->
+      <section id="hobi" class="page-section">
+        <div class="hobby-card">
+          <i class="fas fa-heart" style="font-size:3rem;color:#ffc7b0;margin-bottom:1rem;"></i>
+          <h2 style="font-family:'Playfair Display';font-size:2.2rem;">Hobi</h2>
+          <ul style="list-style:none;margin-top:2rem;">
+            <li style="margin:1rem 0;font-size:1.3rem;"><i class="fas fa-music" style="color:#ffc7b0;width:40px;"></i> Menyanyi & mendengarkan musik</li>
+            <li style="margin:1rem 0;font-size:1.3rem;"><i class="fas fa-book-open" style="color:#ffc7b0;width:40px;"></i> Baca novel & komik</li>
+            <li style="margin:1rem 0;font-size:1.3rem;"><i class="fas fa-utensils" style="color:#ffc7b0;width:40px;"></i> Masak</li>
+            <li style="margin:1rem 0;font-size:1.3rem;"><i class="fas fa-camera" style="color:#ffc7b0;width:40px;"></i> Belajar hal baru</li>
+          </ul>
+        </div>
+        <div class="page-navigation"><a onclick="showPage('prestasi')" class="nav-button"><i class="fas fa-arrow-left"></i> Sebelumnya</a><a onclick="showPage('store')" class="nav-button">Selanjutnya <i class="fas fa-arrow-right"></i></a></div>
+      </section>
+
+      <!-- STORE -->
+      <section id="store" class="page-section">
+        <h2 style="font-family:'Playfair Display';font-size:2.5rem;text-align:center;margin-bottom:2rem;"><i class="fas fa-store-alt"></i> Toko Pribadi</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;">
+          <div class="store-item"><i class="fas fa-laptop-code fa-2x"></i><h3 style="margin:0.5rem 0;">Joki Tugas</h3><p style="opacity:0.8;">laporan, makalah, codingan</p></div>
+          <div class="store-item"><i class="fas fa-print fa-2x"></i><h3 style="margin:0.5rem 0;">Jasa Print</h3><p style="opacity:0.8;">print, fotocopy, jilid</p></div>
+          <div class="store-item"><i class="fas fa-paint-brush fa-2x"></i><h3 style="margin:0.5rem 0;">Grafis</h3><p style="opacity:0.8;">editing video, poster, dll</p></div>
+          <div class="store-item"><i class="fas fa-book fa-2x"></i><h3 style="margin:0.5rem 0;">Barang</h3><p style="opacity:0.8;">buku, milimeterblok, dll</p></div>
+          <div class="store-item"><i class="fas fa-cookie-bite fa-2x"></i><h3 style="margin:0.5rem 0;">Jajanan</h3><p style="opacity:0.8;">Cookies, mie nyemek, dll</p></div>
+        </div>
+        <div class="payment-row-modern" style="margin:2rem 0;">
+          <span><i class="fas fa-qrcode"></i> Dana / OVO</span>
+          <span><i class="fas fa-money-bill-wave"></i> Cash (nego)</span>
+          <span><i class="fas fa-hand-holding-heart"></i> ShopeePay</span>
+        </div>
+        <div class="page-navigation"><a onclick="showPage('hobi')" class="nav-button"><i class="fas fa-arrow-left"></i> Sebelumnya</a><a onclick="showPage('kontak')" class="nav-button">Selanjutnya <i class="fas fa-arrow-right"></i></a></div>
+      </section>
+
+      <!-- KONTAK -->
+      <section id="kontak" class="page-section">
+        <div class="contact-premium">
+          <div style="display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2rem;">
+            <div style="display:flex;align-items:center;gap:20px;font-size:1.4rem;"><i class="fab fa-whatsapp fa-2x" style="color:#ffc7b0;"></i><a href="https://wa.me/6283894944315" target="_blank" style="color:white;text-decoration:none;">+62 838-9494-4315</a></div>
+            <div style="display:flex;align-items:center;gap:20px;font-size:1.4rem;"><i class="fab fa-instagram fa-2x" style="color:#ffc7b0;"></i><a href="https://instagram.com/Sheila_oneseven" target="_blank" style="color:white;text-decoration:none;">@Sheila_oneseven</a></div>
+            <div style="display:flex;align-items:center;gap:20px;font-size:1.4rem;"><i class="fas fa-envelope fa-2x" style="color:#ffc7b0;"></i><span>bungaanjani260@gmail.com</span></div>
+          </div>
+          <div style="display:flex;gap:2rem;justify-content:center;">
+            <a href="https://wa.me/6283894944315" target="_blank"><i class="fab fa-whatsapp fa-3x" style="color:#ffc7b0;"></i></a>
+            <a href="https://instagram.com/Sheila_oneseven" target="_blank"><i class="fab fa-instagram fa-3x" style="color:#ffc7b0;"></i></a>
+            <a href="mailto:bungaanjani260@gmail.com"><i class="fas fa-envelope fa-3x" style="color:#ffc7b0;"></i></a>
+          </div>
+        </div>
+        <footer class="footer-modern" style="margin-top:2rem;">
+          <div style="font-size:1.5rem;font-family:'Playfair Display';">#BungaAnjaniSpace</div>
+          <div style="font-size:2rem;background:linear-gradient(145deg,#ffd9cc,#ffb6a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">BUNGA ANJANI P. S.</div>
+          <p style="margin-top:1rem;">✨ terus berkarya dan bersinar ✨</p>
+          <p>&copy; 2025 Bunga Anjani.</p>
+        </footer>
+        <div class="page-navigation"><a onclick="showPage('store')" class="nav-button"><i class="fas fa-arrow-left"></i> Sebelumnya</a><span></span></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let pengunjungName = "";
+    let videoMuted = false;
+    let currentPage = "halamanLogin";
+    let nextPage = "";
+    let isAnimating = false;
+    
+    const video = document.getElementById('bgVideo');
+    const soundIcon = document.getElementById('soundIcon');
+    const bgAudio = document.getElementById('bgMusic');
+
+    bgAudio.volume = 0.5;
+    
+    document.body.addEventListener('click', function initAudio() {
+      bgAudio.play().catch(() => {});
+      document.body.removeEventListener('click', initAudio);
+    }, { once: true });
+
+    window.toggleVideoMute = function() {
+      if (video.muted) {
+        video.muted = false;
+        soundIcon.className = 'fas fa-volume-up';
+      } else {
+        video.muted = true;
+        soundIcon.className = 'fas fa-volume-mute';
+      }
+    };
+
+    function activateAllMenus() {
+      document.querySelectorAll('.sidebar-nav a').forEach(link => link.classList.add('sidebar-active'));
+      document.querySelectorAll('.social-mini a').forEach(link => link.classList.add('footer-active'));
+    }
+
+    function showPage(pageId) {
+      if (pageId !== 'halamanLogin' && !pengunjungName) {
+        alert('Silakan masukkan nama terlebih dahulu!');
+        return;
+      }
+      
+      if (isAnimating || pageId === currentPage) return;
+      
+      nextPage = pageId;
+      isAnimating = true;
+      
+      // Tentukan arah animasi berdasarkan urutan menu
+      const pageOrder = ["halamanLogin", "beranda", "about", "activity", "prestasi", "hobi", "store", "kontak"];
+      const currentIndex = pageOrder.indexOf(currentPage);
+      const nextIndex = pageOrder.indexOf(nextPage);
+      
+      const currentSection = document.getElementById(currentPage);
+      
+      if (nextIndex > currentIndex) {
+        // Bergerak maju (ke kanan) - halaman sekarang keluar ke kiri
+        currentSection.classList.add('exit-left');
+      } else {
+        // Bergerak mundur (ke kiri) - halaman sekarang keluar ke kanan
+        currentSection.classList.add('exit-right');
+      }
+      
+      // Tunggu animasi keluar selesai
+      setTimeout(() => {
+        // Hapus kelas animasi dari halaman sekarang
+        currentSection.classList.remove('exit-left', 'exit-right');
+        currentSection.classList.remove('active-page');
+        
+        // Tampilkan halaman baru
+        const nextSection = document.getElementById(nextPage);
+        nextSection.classList.add('active-page');
+        
+        // Scroll ke atas
+        document.querySelector('.main-content').scrollTop = 0;
+        
+        // Update menu active
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(nextPage)) {
+            link.classList.add('active');
+          }
+        });
+        
+        currentPage = nextPage;
+        isAnimating = false;
+      }, 280); // Sedikit kurang dari durasi animasi (300ms)
+    }
+
+    function handleLogin() {
+      let nama = document.getElementById('namaAwal').value.trim();
+      if (nama === '') nama = 'Sahabat Bunga';
+      pengunjungName = nama;
+      const welcomeMsg = document.getElementById('welcomeMessageAfterLogin');
+      if (welcomeMsg) {
+        welcomeMsg.innerHTML = `<i class="fas fa-heart" style="color:#ffb6a0;"></i> Halo ${nama}! Selamat menjelajahi ruang pribadi Bunga. Nikmati musik dari wallpaper-nya ya ✨`;
+      }
+      activateAllMenus();
+      
+      // Reset currentPage untuk animasi
+      currentPage = "halamanLogin";
+      showPage('beranda');
+    }
+
+    window.onload = function() {
+      currentPage = "halamanLogin";
+      showPage('halamanLogin');
+      video.muted = true;
+      
+      document.getElementById('masukButton').addEventListener('click', handleLogin);
+      document.getElementById('namaAwal').addEventListener('keypress', (e) => { if (e.key === 'Enter') handleLogin(); });
+      
+      const playAudio = () => {
+        bgAudio.play().catch(() => {});
+      };
+      document.getElementById('masukButton').addEventListener('click', playAudio, { once: true });
+      document.getElementById('namaAwal').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') playAudio();
+      });
+    };
+  </script>
+</body>
+</html>
